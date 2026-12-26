@@ -1,0 +1,9 @@
+node_modules/
+data/expenses.db
+data/expenses.db-shm
+data/expenses.db-wal
+backend/*.log
+paisa-tracker.zip
+paisa-tracker-v1.zip
+paisa-tracker-final.zip
+.zip
