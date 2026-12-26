@@ -42,8 +42,21 @@ document.addEventListener('DOMContentLoaded', () => {
   initEventListeners()
 
   // Fetch initial data
-  fetchData()
+  checkAuthAndFetchData()
 })
+
+async function checkAuthAndFetchData() {
+  try {
+    const res = await fetch(`${window.API_BASE}/api/expenses`);
+    if (res.status === 401) {
+      window.location.href = 'auth/login.html';
+      return;
+    }
+    fetchData();
+  } catch (err) {
+    window.location.href = 'auth/login.html';
+  }
+}
 
 // ========================================
 // Event Listeners
