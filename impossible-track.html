@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impossible Track Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #E8DDC8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ui-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .title-text {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #2d3436;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      pointer-events: auto;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      min-width: 120px;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .control-btn:active {
+      transform: translateY(1px);
+    }
+
+    .replay-btn {
+      background: #FF6B6B;
+      color: white;
+    }
+
+    .replay-btn:hover {
+      background: #FF5252;
+    }
+
+    .show-illusion-btn {
+      background: #457B9D;
+      color: white;
+    }
+
+    .show-illusion-btn:hover {
+      background: #346B8C;
+    }
+
+    .show-illusion-btn.active {
+      background: #E9C46A;
+      color: #2d3436;
+    }
+
+    .show-illusion-btn.active:hover {
+      background: #D8B257;
+    }
+
+    .info-text {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      color: #636e72;
+      font-size: 12px;
+      line-height: 1.5;
+      pointer-events: auto;
+    }
+
+    .info-text a {
+      color: #E9C46A;
+      text-decoration: underline;
+    }
+
+    .pin-platform {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px 25px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      pointer-events: auto;
+    }
+
+    .pin-platform h3 {
+      margin-bottom: 10px;
+      color: #2d3436;
+      font-size: 14px;
+    }
+
+    .pin-platform p {
+      color: #636e72;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div class="ui-overlay">
+    <div class="title-text">imagine coding this game...</div>
+
+    <div class="controls">
+      <button class="control-btn replay-btn" id="replayBtn">Replay</button>
+      <button class="control-btn show-illusion-btn" id="illusionBtn">Show Illusion</button>
+    </div>
+
+    <div class="info-text">
+      Drag to rotate • Scroll to zoom<br>
+      Ball auto-rolls along the impossible track
+    </div>
+  </div>
+
+  <script type="module">
+    // Import Three.js from CDN
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+    import { OrbitControls } from 'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+    import { GLTFLoader } from 'https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+
+    // Scene setup
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xE8DDC8);
+
+    const camera = new PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(8, 6, 10);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = Math.PI / 2.1;
+    controls.minDistance = 5;
+    controls.maxDistance = 20;
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    mainLight.position.set(5, 10, 7);
+    scene.add(mainLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+    fillLight.position.set(-5, -5, -7);
+    scene.add(fillLight);
+
+    // Track group
+    const trackGroup = new THREE.Group();
+    scene.add(trackGroup);
+
+    // Track segments - impossible triangular loop
+    const trackSegments = [];
+    const showIllusion = { value: false };
+
+    // Create the impossible Penrose-like triangle track
+    function createImpossibleTrack() {
+      // Segment 1: horizontal base
+      const seg1Geo = new THREE.BoxGeometry(4, 0.3, 0.5);
+      const seg1Mat = new THREE.MeshStandardMaterial({ color: 0xFFD93D });
+      const seg1 = new THREE.Mesh(seg1Geo, seg1Mat);
+      seg1.position.set(0, 0.15, 0);
+      seg1.rotation.z = 0;
+      trackGroup.add(seg1);
+
+      // Segment 2: right ascending - angled 120 degrees
+      const seg2Geo = new THREE.BoxGeometry(0.5, 0.3, 4);
+      const seg2Mat = new THREE.MeshStandardMaterial({ color: 0xFFD93D });
+      const seg2 = new THREE.Mesh(seg2Geo, seg2Mat);
+      seg2.position.set(3.2, 0.15, -1.5);
+      seg2.rotation.z = Math.PI / 6; // slight angle
+      seg2.rotation.y = Math.PI / 3; // 60 degrees
+      trackGroup.add(seg2);
+
+      // Segment 3: left ascending - completing the impossible loop
+      const seg3Geo = new THREE.BoxGeometry(0.5, 0.3, 4);
+      const seg3Mat = new THREE.MeshStandardMaterial({ color: 0xFFD93D });
+      const seg3 = new THREE.Mesh(seg3Geo, seg3Mat);
+      seg3.position.set(-3.2, 0.15, -1.5);
+      seg3.rotation.z = -Math.PI / 6;
+      seg3.rotation.y = -Math.PI / 3;
+      trackGroup.add(seg3);
+
+      // Center connector pieces that reveal the illusion
+      // Thin connectors showing segments are actually disconnected at depth
+      for (let i = 0; i < 6; i++) {
+        const connGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.4, 8);
+        const connMat = new THREE.MeshStandardMaterial({ color: 0x2d3436 });
+        const conn = new THREE.Mesh(connGeo, connMat);
+        const angle = (i / 6) * Math.PI * 2;
+        const radius = 2.5;
+        conn.position.set(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius);
+        conn.rotation.z = angle + Math.PI / 2;
+        trackGroup.add(conn);
+      }
+
+      trackSegments.push(seg1, seg2, seg3);
+    }
+
+    // Create the rolling red ball
+    let ball;
+    let ballAngle = 0;
+    let ballSpeed = 0.02;
+    const ballPositions = [];
+
+    function createBall() {
+      const ballGeo = new THREE.SphereGeometry(0.3, 24, 24);
+      const ballMat = new THREE.MeshStandardMaterial({
+        color: 0xFF5F57,
+        roughness: 0.2,
+        metalness: 0.1
+      });
+      ball = new THREE.Mesh(ballGeo, ballMat);
+      ball.position.set(-3.5, 0.5, 0);
+      ball.castShadow = true;
+      trackGroup.add(ball);
+    }
+
+    // Create the white bowling pin
+    let pin;
+    let pinParticles = [];
+    let pinActive = true;
+
+    function createPin() {
+      const pinGeo = new THREE.CylinderGeometry(0.2, 0.4, 1.5, 32);
+      const pinMat = new THREE.MeshStandardMaterial({
+        color: 0xFFFFFF,
+        roughness: 0.1,
+        metalness: 0.05
+      });
+      const pinStripesGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.15, 32);
+
+      pin = new THREE.Mesh(pinGeo, pinMat);
+      pin.position.set(3.5, 0.75, 0);
+      pin.castShadow = true;
+      trackGroup.add(pin);
+
+      // Add red stripes
+      for (let i = 0; i < 4; i++) {
+        const stripe = new THREE.Mesh(pinStripesGeo, new THREE.MeshStandardMaterial({ color: 0xFF5F57 }));
+        stripe.position.set(0, 0.4 + i * 0.35, 0);
+        stripe.rotation.z = Math.PI / 2;
+        stripe.scale.set(1, 0.15, 1);
+        trackGroup.add(stripe);
+      }
+    }
+
+    // Create particle explosion system
+    function createParticleSystem() {
+      const particleCount = 50;
+      const particles = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+      const sizes = new Float32Array(particleCount);
+
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = 0;
+        positions[i * 3 + 1] = 0;
+        positions[i * 3 + 2] = 0;
+
+        // Red colors
+        const color = new THREE.Color(0xFF5F57);
+        colors[i * 3] = color.r;
+        colors[i * 3 + 1] = color.g;
+        colors[i * 3 + 2] = color.b;
+
+        sizes[i] = Math.random() * 0.3 + 0.1;
+      }
+
+      particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      particles.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      particles.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+      const particleMaterial = new THREE.PointsMaterial({
+        size: 0.2,
+        vertexColors: true,
+        transparent: true,
+        opacity: 1,
+        sizeAttenuation: true
+      });
+
+      const particleSystem = new THREE.Points(particles, particleMaterial);
+      particleSystem.visible = false;
+      trackGroup.add(particleSystem);
+
+      return particleSystem;
+    }
+
+    const particleSystem = createParticleSystem();
+
+    // Show illusion toggle - highlight disconnected depths
+    function toggleIllusion() {
+      showIllusion.value = !showIllusion.value;
+
+      trackSegments.forEach((seg, i) => {
+        if (showIllusion.value) {
+          // Make segments semi-transparent and show wireframe
+          seg.material.transparent = true;
+          seg.material.opacity = 0.4;
+          seg.material.wireframe = true;
+        } else {
+          seg.material.transparent = false;
+          seg.material.opacity = 1;
+          seg.material.wireframe = false;
+        }
+      });
+
+      // Update connector visibility
+      trackGroup.children.forEach(child => {
+        if (child.isMesh && child.material && child.material.name === undefined && child !== pin && child !== ball) {
+          if (showIllusion.value) {
+            child.material.transparent = true;
+            child.material.opacity = 0.3;
+          } else {
+            child.material.transparent = false;
+            child.material.opacity = 1;
+          }
+        }
+      });
+    }
+
+    // Replay - reset ball and pin
+    function replayGame() {
+      // Reset ball
+      ball.position.set(-3.5, 0.5, 0);
+      ballAngle = 0;
+      ballSpeed = 0.02;
+
+      // Reset pin
+      if (pin) {
+        pin.position.set(3.5, 0.75, 0);
+        pin.visible = true;
+      }
+
+      // Hide particles
+      if (particleSystem) {
+        particleSystem.visible = false;
+      }
+
+      // Reset illusion
+      toggleIllusion();
+    }
+
+    // Initialize everything
+    createImpossibleTrack();
+    createBall();
+    createPin();
+
+    // Animation state
+    let animate = true;
+    let ballProgress = 0;
+    const totalTrackLength = 12; // approximate
+
+    // Main animation loop
+    const clock = new THREE.Clock();
+
+    function animateFn() {
+      requestAnimationFrame(animateFn);
+
+      const delta = clock.getDelta();
+      const time = clock.getElapsedTime();
+
+      // Camera slow orbit
+      controls.target.set(
+        Math.sin(time * 0.3) * 0.5,
+        Math.cos(time * 0.4) * 0.3,
+        Math.cos(time * 0.3) * 0.5
+      );
+      controls.update();
+
+      // Ball rolling with eased movement
+      ballProgress += ballSpeed * (1 + time * 2);
+      ballProgress = Math.min(ballProgress, totalTrackLength);
+
+      // Eased movement along figure-8 path around track
+      const easedProgress = Math.sin(ballProgress * Math.PI) * 0.5;
+
+      // Position ball along the impossible track
+      const x = ballProgress * Math.cos(ballAngle) * 2;
+      const z = ballProgress * Math.sin(ballAngle) * 2;
+      const y = 0.5 + Math.sin(ballProgress * 2) * 0.15 + easedProgress * 0.2;
+
+      ball.position.set(x, y, z);
+      ballAngle += 0.01;
+
+      // Check if ball reaches the pin area
+      const ballToPinDist = Math.sqrt(
+        Math.pow(ball.position.x - 3.5, 2) +
+        Math.pow(ball.position.z, 2)
+      );
+
+      if (ballToPinDist < 0.8 && pinActive) {
+        pinActive = false;
+        pin.visible = false;
+
+        // Trigger particle explosion
+        particleSystem.position.copy(ball.position);
+        particleSystem.visible = true;
+
+        // Reset particles for next time
+        particleSystem.geometry.setAttribute('position', new THREE.BufferAttribute(
+          new Float32Array(50 * 3), 0
+        ));
+      }
+
+      // Particles floating up and fading
+      if (particleSystem.visible) {
+        const posAttr = particleSystem.geometry.attributes.position;
+        for (let i = 0; i < 50; i++) {
+          const i3 = i * 3;
+          posAttr.array[i3] += (Math.random() - 0.5) * 0.1;
+          posAttr.array[i3 + 1] += 0.05;
+          posAttr.array[i3 + 2] += (Math.random() - 0.5) * 0.1;
+        }
+        posAttr.needsUpdate = true;
+
+        // Fade out
+        particleSystem.material.opacity -= 0.01;
+        if (particleSystem.material.opacity <= 0) {
+          particleSystem.visible = false;
+          particleSystem.material.opacity = 1;
+          pinActive = true;
+          replayGame();
+        }
+      }
+
+      // Subtle bounce for ball
+      ball.position.y = 0.5 + Math.sin(time * 5) * 0.05;
+
+      renderer.render(scene, camera);
+    }
+
+    animateFn();
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Controls UI
+    document.getElementById('replayBtn').addEventListener('click', replayGame);
+
+    document.getElementById('illusionBtn').addEventListener('click', () => {
+      toggleIllusion();
+      document.getElementById('illusionBtn').classList.toggle('active', showIllusion.value);
+    });
+
+    // Initial illusion state
+    document.getElementById('illusionBtn').classList.add('active');
+    toggleIllusion(); // This will set them back to normal since we want default OFF
+
+    // Info link click
+    const infoLinks = document.querySelectorAll('.info-text a');
+    infoLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Could open a modal or show more info
+      });
+    });
+  </script>
+</body>
+</html>

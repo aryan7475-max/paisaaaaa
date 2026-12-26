@@ -1,0 +1,35 @@
+<!-- HUD.uxml - Main HUD container with all HUD elements -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:u="UnityEngine">
+    <ui:VisualElement class="hud-root" name="hud-root">
+        <!-- Health Bar -->
+        <ui:Element class="health-container">
+            <ui:ProgressBar name="health-progress" value="1" lowValue="0" highValue="100" class="health-progress" />
+            <ui:Label name="health-label" class="health-label">100%</ui:Label>
+            <ui:Image name="damage-overlay" class="damage-overlay" />
+        </ui:Element>
+
+        <!-- Ammo Counter -->
+        <ui:Element class="ammo-container">
+            <ui:Label name="magazine-count" class="magazine-count">30</ui:Label>
+            <ui:Label name="reserve-ammo" class="reserve-ammo">120</ui:Label>
+        </ui:Element>
+
+        <!-- Crosshair -->
+        <ui:Element name="crosshair" class="crosshair hidden">
+            <ui:VisualElement name="center-dot" class="center-dot" />
+            <ui:Label name="distance-label" class="distance-label">0m</ui:Label>
+        </ui:Element>
+
+        <!-- Weapon Icon -->
+        <ui:Element name="weapon-icon" class="weapon-icon hidden">
+            <ui:Image name="weapon-image" class="weapon-image" />
+            <ui:Label name="weapon-name" class="weapon-name">Pistol</ui:Label>
+        </ui:Element>
+
+        <!-- Minimap -->
+        <ui:Element name="minimap" class="minimap hidden">
+            <ui:VisualElement name="minimap-bg" class="minimap-bg" />
+            <ui:Image name="player-icon" class="player-icon" />
+        </ui:Element>
+    </ui:VisualElement>
+</ui:UXML>

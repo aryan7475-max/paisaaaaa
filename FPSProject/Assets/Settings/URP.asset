@@ -1,0 +1,197 @@
+%YAML 1.1
+%YAML 1.2
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &114000
+MonoBehaviour:
+  m_Script: {fileID: 1150000, guid: 8ad0ea8e4c3d3a0c6d1a4b7e6f0a2c9d, type: {classID: 115}}
+  m_Name: URP_Asset
+  m_EditorVersion: 2022.3.0f1
+  m_TargetPlatform: 3
+  m_RenderPipelineAsset: {fileID: 11400000, guid: 1b6b7a1c5d3f4e2a9b8c7d6e5f4a3b2c, type: {classID: 114}}
+  m_Filmic: 1
+  m_Filmic_High_Precision: false
+  m_LUT: 0
+  m_LUT_Tex: {fileID: 10102, guid: 5d5fb0d4b8d0d6a5e8b0c2f3d1a4e6b7, type: {classID: Texture2D}}
+  m_White_Power: 2.2
+  m_Bright_Power: 1.0
+  m_Saturation: 0.0
+  m_Contrast: 0.0
+--- !u!114 &114001
+MonoBehaviour:
+  m_Script: {fileID: 1150000, guid: 8ad0ea8e4c3d3a0c6d1a4b7e6f0a2c9d, type: {classID: 115}}
+  m_Name: ForwardRenderer
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1150000, guid: 6f3a5f0e8b2d4a7c9e0f1a2b3c4d5e6f, type: {classID: 115}}
+  m_Name: UniversalRenderer
+  m_IsActive: 1
+--- !u!114 &114002
+MonoBehaviour:
+  m_Script: {fileID: 1150000, guid: 6f3a5f0e8b2d4a7c9e0f1a2b3c4d5e6f, type: {classID: 115}}
+  m_BuildDepthRange: 0
+  m_Depth: 1
+  m_Fade: 0
+  m_Bright: 0
+  m_Roughness: 0
+  m_Smoothness: 0
+  m_NormalMapQuality: 2
+  m_OcclusionQuality: 1
+  m_Alpha: 1
+  m_NormalFormat: 51
+  m_NormalMapScale: 1
+  m_PrefilteredReflection: 0
+  m_DepthTextureSize: 0
+  m_FilmicPreset: 0
+  m_ColorAdjustments: {m_Hue: 0, m_Saturation: 0, m_Brightness: 0, m_Contrast: 0}
+--- !u!223 &200000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 300000}
+  m_Father: {fileID: 0}
+  m_FatherInCharge: {fileID: 0}
+  m_kinematicPhysics: 0
+  m_Constraints:
+    constraintCount: 31
+    constraintTypes[0]: 1
+--- !u!1 &300000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 300000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1150000, guid: 6f3a5f0e8b2d4a7c9e0f1a2b3c4d5e6f, type: {classID: 115}}
+  m_Name: ForwardRenderer
+  m_IsActive: 1
+--- !u!65 &400000
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_EnabledCollideWith: 2
+--- !u!1950 &500000
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Behavior: 0
+  m_BehaviorSpeed: 1
+  m_Custom: 0
+  m_CustomSpeed: 1
+  m_Volume: 0.8
+  m_MaxVolume: 0.8
+  m_Enabled: 1
+  m_PlayOnAwake: 0
+  m_EnableCancellation: 1
+  m_Resource: {fileID: -245293422, guid: 4f021e2e2d3a4b7c8e5f9a1b2c3d4e5f, type: {classID: 114}}
+--- !u!82 &600000
+AudioClip:
+  m_SampleRate: 44100
+  m_Samples: 0
+  m_Ambient: 0
+  m_BypassEffects: 0
+  m_BypassListenerEffects: 0
+  m_BypassMixer: 0
+  m_PlayOnAwake: 0
+  m_Volume: 0.8
+  m_MaxVolume: 0.8
+  m_Resource: {fileID: -245293422, guid: 4f021e2e2d3a4b7c8e5f9a1b2c3d4e5f, type: {classID: 114}}
+  m_PreloadAudioData: 0
+  m_OverrideTargetSpeaker: 0
+--- !u!82 &700000
+AudioClip:
+  m_SampleRate: 44100
+  m_Samples: 0
+  m_Ambient: 0
+  m_BypassEffects: 0
+  m_BypassListenerEffects: 0
+  m_BypassMixer: 0
+  m_PlayOnAwake: 0
+  m_Volume: 0.8
+  m_MaxVolume: 0.8
+  m_Resource: {fileID: -245293422, guid: 4f021e2e2d3a4b8e5f9a1b2c3d4e5f, type: {classID: 114}}
+  m_PreloadAudioData: 0
+  m_OverrideTargetSpeaker: 0
+--- !u!65 &800000
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_EnabledCollideWith: 2
+--- !u!61 &900000
+PhysicsCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_EnabledCollideWith: 2
+--- !u!65 &1000000
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_EnabledCollideWith: 2
+--- !u!82 &1100000
+AudioClip:
+  m_SampleRate: 44100
+  m_Samples: 0
+  m_Ambient: 0
+  m_BypassEffects: 0
+  m_BypassListenerEffects: 0
+  m_BypassMixer: 0
+  m_PlayOnAwake: 0
+  m_Volume: 0.8
+  m_MaxVolume: 0.8
+  m_Resource: {fileID: -245293422, guid: 4f021e2e2d3a4b8e5f9a1b2c3d4e5f, type: {classID: 114}}
+  m_PreloadAudioData: 0
+  m_OverrideTargetSpeaker: 0
+--- !u!82 &1200000
+AudioClip:
+  m_SampleRate: 44100
+  m_Samples: 0
+  m_Ambient: 0
+  m_BypassEffects: 0
+  m_BypassListenerEffects: 0
+  m_BypassMixer: 0
+  m_PlayOnAwake: 0
+  m_Volume: 0.8
+  m_MaxVolume: 0.8
+  m_Resource: {fileID: -245293422, guid: 4f021e2e2d3a4b8e5f9a1b2c3d4e5f, type: {classID: 114}}
+  m_PreloadAudioData: 0
+  m_OverrideTargetSpeaker: 0

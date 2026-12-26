@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AnimatorController xmlns="UnityEngine.AnimatorController" legacy="false">
+  <layer index="0" defaultState="Base Layer.Idle" name="Base Layer">
+    <stateMachine>
+
+      <!-- IDLE state -->
+      <state name="Base Layer.Idle">
+        <motion name="Idle" />
+        <transitions>
+          <transition>
+            <fromAny>true</fromAny>
+            <toState>Base Layer.Walk</toState>
+            <parameter name="Speed" float="0.1">0.2

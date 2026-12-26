@@ -1,0 +1,97 @@
+<!-- Menu.uxml - Main menu container with all menu screens -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:u="UnityEngine">
+    <ui:VisualElement class="menu-root" name="menu-root">
+        <!-- Main Menu -->
+        <ui:VisualElement name="main-menu" class="menu main-menu visible">
+            <ui:Label name="title" class="menu-title">FPS Game</ui:Label>
+            <ui:Button name="start-game" class="menu-button">Start Game</ui:Button>
+            <ui:Button name="settings" class="menu-button">Settings</ui:Button>
+            <ui:Button name="loadout" class="menu-button">Loadout</ui:Button>
+            <ui:Button name="stats" class="menu-button">Stats</ui:Button>
+            <ui:Button name="quit" class="menu-button">Quit</ui:Button>
+        </ui:VisualElement>
+
+        <!-- Pause Menu -->
+        <ui:VisualElement name="pause-menu" class="menu pause-menu hidden">
+            <ui:Label name="pause-title" class="menu-title">PAUSED</ui:Label>
+            <ui:Button name="resume" class="menu-button">Resume</ui:Button>
+            <ui:Button name="settings" class="menu-button">Settings</ui:Button>
+            <ui:Button name="loadout" class="menu-button">Loadout</ui:Button>
+            <ui:Button name="exit-to-menu" class="menu-button">Exit to Menu</ui:Button>
+        </ui:VisualElement>
+
+        <!-- Settings Menu -->
+        <ui:VisualElement name="settings-menu" class="menu settings-menu hidden">
+            <ui:Label name="settings-title" class="menu-title">Settings</ui:Label>
+            <ui:VisualElement name="tabs" class="settings-tabs">
+                <ui:Button name="graphics-tab" class="settings-tab active">Graphics</ui:Button>
+                <ui:Button name="audio-tab" class="settings-tab">Audio</ui:Button>
+                <ui:Button name="controls-tab" class="settings-tab">Controls</ui:Button>
+                <ui:Button name="accessibility-tab" class="settings-tab">Accessibility</ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="panels" class="settings-panels">
+                <ui:VisualElement name="graphics-panel" class="settings-panel active">
+                    <ui:Label name="resolution-label" class="settings-label">Resolution</ui:Label>
+                    <ui:Slider name="resolution-width" class="settings-slider" min="1024" max="3840" step="1" label-format="{VALUE} px" />
+                    <ui:Slider name="resolution-height" class="settings-slider" min="768" max="2160" step="1" label-format="{VALUE} px" />
+                    <ui:Toggle name="fullscreen-toggle" class="settings-toggle">Fullscreen</ui:Toggle>
+                    <ui:Label name="quality-label" class="settings-label">Quality</ui:Label>
+                    <ui:Slider name="quality-level" class="settings-slider" min="0" max="5" step="1" label-format="Quality {VALUE}" />
+                </ui:VisualElement>
+                <ui:VisualElement name="audio-panel" class="settings-panel">
+                    <ui:Label name="master-volume-label" class="settings-label">Master Volume</ui:Label>
+                    <ui:Slider name="master-volume" class="settings-slider" min="0" max="1" step="0.01" label-format="{VALUE:F2}" />
+                    <ui:Slider name="music-volume" class="settings-slider" min="0" max="1" step="0.01" label-format="{VALUE:F2}" />
+                    <ui:Slider name="sfx-volume" class="settings-slider" min="0" max="1" step="0.01" label-format="{VALUE:F2}" />
+                </ui:VisualElement>
+                <ui:VisualElement name="controls-panel" class="settings-panel">
+                    <ui:Label name="sensitivity-label" class="settings-label">Mouse Sensitivity</ui:Label>
+                    <ui:Slider name="mouse-sensitivity" class="settings-slider" min="0.1" max="10" step="0.1" label-format="{VALUE:F1}" />
+                    <ui:Toggle name="invert-y" class="settings-toggle">Invert Y</ui:Toggle>
+                </ui:VisualElement>
+                <ui:VisualElement name="accessibility-panel" class="settings-panel">
+                    <ui:Label name="fov-label" class="settings-label">FOV</ui:Label>
+                    <ui:Slider name="fov-slider" class="settings-slider" min="60" max="120" step="1" label-format="{VALUE:F0}" />
+                    <ui:Toggle name="colorblind-mode" class="settings-toggle">Colorblind Mode</ui:Toggle>
+                    <ui:Toggle name="subtitles-enabled" class="settings-toggle">Subtitles</ui:Toggle>
+                    <ui:Toggle name="camera-shake-enabled" class="settings-toggle">Camera Shake</ui:Toggle>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="back-to-main" class="settings-button back">Back</ui:Button>
+        </ui:VisualElement>
+
+        <!-- Loadout Menu -->
+        <ui:VisualElement name="loadout-menu" class="menu loadout-menu hidden">
+            <ui:Label name="loadout-title" class="menu-title">Loadout</ui:Label>
+            <ui:VisualElement name="weapon-list" class="loadout-weapons">
+                <!-- Weapon slots will be populated dynamically -->
+            </ui:VisualElement>
+            <ui:Button name="equip-selected" class="loadout-button">Equip</ui:Button>
+            <ui:Button name="back-to-main2" class="loadout-button back">Back</ui:Button>
+        </ui:VisualElement>
+
+        <!-- Stats Menu -->
+        <ui:VisualElement name="stats-menu" class="menu stats-menu hidden">
+            <ui:Label name="stats-title" class="menu-title">Stats</ui:Label>
+            <ui:VisualElement name="stats-content" class="stats-content">
+                <ui:Label name="level-display" class="stat-entry">Level: --</ui:Label>
+                <ui:Label name="xp-display" class="stat-entry">XP: -- / --</ui:Label>
+                <ui:Label name="weapons-unlocked" class="stat-entry">Weapons: --</ui:Label>
+                <ui:Label name="attachments-unlocked" class="stat-entry">Attachments: --</ui:Label>
+            </ui:VisualElement>
+            <ui:Button name="back-to-main3" class="settings-button back">Back</ui:Button>
+        </ui:VisualElement>
+
+        <!-- Death Screen -->
+        <ui:VisualElement name="death-screen" class="menu death-screen hidden">
+            <ui:Label name="death-title" class="menu-title">YOU DIED</ui:Label>
+            <ui:VisualElement name="death-stats" class="death-stats">
+                <ui:Label name="final-score" class="death-stat">Final Score: --</ui:Label>
+                <ui:Label name="kills" class="death-stat">Kills: --</ui:Label>
+            </ui:VisualElement>
+            <ui:Button name="restart" class="menu-button">Restart</ui:Button>
+            <ui:Button name="main-menu" class="menu-button">Main Menu</ui:Button>
+            <ui:Button name="quit-from-death" class="menu-button">Quit</ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

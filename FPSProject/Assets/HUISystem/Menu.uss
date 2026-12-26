@@ -1,0 +1,241 @@
+// ---------------------------------------------------------------------------
+// Menu.uss - Styles for all menu screens
+// ---------------------------------------------------------------------------
+
+.menu-root {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: all;
+    background-color: #1a1a1a;
+    overflow: visible;
+}
+
+/* Menu screens */
+.menu {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.menu.visible {
+    display: flex;
+}
+
+.menu.hidden {
+    display: none;
+}
+
+/* Main menu title */
+.menu-title {
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Buttons */
+.menu-button {
+    all: unset;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 12px 24px;
+    margin: 8px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-button:hover {
+    background-color: #333;
+    border-color: #666;
+}
+
+.menu-button:active {
+    background-color: #444;
+}
+
+.menu-button:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* Active/selected state */
+.menu-button.active,
+.menu-button.active:hover {
+    background-color: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+/* Settings tabs */
+.settings-tabs {
+    display: flex;
+    width: 100%;
+    margin-bottom: 20px;
+    justify-content: space-between;
+    max-width: 600px;
+}
+
+.settings-tab {
+    all: unset;
+    color: #888;
+    font-size: 16px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.settings-tab.active {
+    color: #3498db;
+}
+
+/* Settings panels */
+.settings-panels {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-panel {
+    background-color: #252526;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+/* Settings labels */
+.settings-label {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Settings sliders */
+.settings-slider {
+    width: 100%;
+    accent-color: #3498db;
+}
+
+/* Settings toggles */
+.settings-toggle {
+    all: unset;
+    color: white;
+    font-size: 14px;
+    padding: 6px 12px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    min-width: 100px;
+    text-align: center;
+}
+
+.settings-toggle.active {
+    background-color: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+/* Loadout menu */
+.loadout-weapons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.loadout-weapons .weapon-slot {
+    background-color: #252526;
+    border: 2px solid #555;
+    border-radius: 6px;
+    padding: 12px;
+    width: 120px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.loadout-weapons .weapon-slot:hover {
+    border-color: #666;
+}
+
+.loadout-weapons .weapon-slot.selected {
+    border-color: #3498db;
+    background-color: #30404d;
+}
+
+.loadout-button {
+    all: unset;
+    color: white;
+    font-size: 16px;
+    padding: 10px 24px;
+    margin: 8px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    min-width: 120px;
+    text-align: center;
+}
+
+.loadout-button:hover {
+    background-color: #333;
+    border-color: #666;
+}
+
+.loadout-button.active {
+    background-color: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+/* Stats menu */
+.stats-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: left;
+}
+
+.stat-entry {
+    color: #ccc;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Death screen */
+.death-screen {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.death-title {
+    color: #e74c3c;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.death-stats {
+    color: white;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.death-stat {
+    margin: 8px 0;
+}
+
+/* Focus navigation */
+.menu-root :focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}

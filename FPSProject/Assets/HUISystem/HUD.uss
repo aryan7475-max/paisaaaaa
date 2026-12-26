@@ -1,0 +1,207 @@
+// ---------------------------------------------------------------------------
+// HUD.uss - Styles for all HUD elements
+// ---------------------------------------------------------------------------
+
+.hud-root {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Health Bar */
+.health-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 200px;
+    height: 40px;
+}
+
+.health-progress {
+    width: 100%;
+    height: 100%;
+    background-color: #2d2d2d;
+    border-radius: 4px;
+    overflow: visible;
+}
+
+.health-progress .unfocused-backer {
+    background-color: #4a4a4a;
+    border-radius: 4px;
+}
+
+.health-progress .progress-bar {
+    background-color: #e74c3c;
+    border-radius: 4px;
+    min-width: 0%;
+}
+
+.health-progress.low .progress-bar {
+    background-color: #e74c3c;
+}
+
+.health-progress.medium .progress-bar {
+    background-color: #f1c40f;
+}
+
+.health-progress.high .progress-bar {
+    background-color: #2ecc71;
+}
+
+.health-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.damage-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(231, 76, 60, 0.3);
+    border-radius: 4px;
+    display: none;
+}
+
+.damage-overlay.flashing {
+    animation: damageFlash 0.2s ease-in-out infinite;
+}
+
+@keyframes damageFlash {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* Ammo Counter */
+.ammo-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 150px;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.magazine-count {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: right;
+}
+
+.reserve-ammo {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Crosshair */
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    text-align: center;
+}
+
+.crosshair.hidden {
+    display: none;
+}
+
+.crosshair .center-dot {
+    background-color: white;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block;
+}
+
+.crosshair .distance-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Weapon Icon */
+.weapon-icon {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 64px;
+    height: 64px;
+}
+
+.weapon-icon.hidden {
+    display: none;
+}
+
+.weapon-image {
+    width: 100%;
+    height: 100%;
+    background-color: #333;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.weapon-name {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Minimap */
+.minimap {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 150px;
+    height: 150px;
+}
+
+.minimap.hidden {
+    display: none;
+}
+
+.minimap-bg {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid #555;
+    border-radius: 8px;
+}
+
+.player-icon {
+    width: 8px;
+    height: 8px;
+    background-color: green;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* State classes */
+.low { /* health < 30% */ }
+.medium { /* health 30-70% */ }
+.high { /* health > 70% */ }
