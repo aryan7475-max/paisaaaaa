@@ -16,6 +16,6 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: DB_PATH
-        value: /opt/render/project/src/data/expenses.db
+        value: ./data/expenses.db
       - key: FRONTEND_ORIGIN
         sync: false

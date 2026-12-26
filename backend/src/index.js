@@ -49,25 +49,14 @@ let sessions = [];
 let db;
 
 async function initDB() {
-  const rawDbPath = process.env.DB_PATH || 'data/expenses.db';
-  const dbPath = path.isAbsolute(rawDbPath)
-    ? rawDbPath
-    : path.resolve(__dirname, '../../', rawDbPath);
+  // Simple relative path: data folder in backend directory
+  const dbPath = path.resolve(__dirname, '../data/expenses.db');
 
   // Ensure database directory exists
   const dbDir = path.dirname(dbPath);
-  console.log(`Attempting to ensure DB directory exists: ${dbDir}`);
+  console.log(`Ensuring DB directory: ${dbDir}`);
   if (!fs.existsSync(dbDir)) {
-    try {
-      console.log(`Creating database directory: ${dbDir}`);
-      fs.mkdirSync(dbDir, { recursive: true });
-      console.log(`Successfully created directory: ${dbDir}`);
-    } catch (mkdirErr) {
-      console.error(`FAILED to create directory ${dbDir}:`, mkdirErr);
-      process.exit(1);
-    }
-  } else {
-    console.log(`Directory already exists: ${dbDir}`);
+    fs.mkdirSync(dbDir, { recursive: true });
   }
 
   try {
