@@ -158,6 +158,16 @@ function initUserDropdown() {
     dropdown.classList.toggle('open')
   })
 
+  // Populate user info in dropdown
+  if (STATE.user) {
+    const userName = STATE.user.name || 'User'
+    const userEmail = STATE.user.email || ''
+    const nameEl = dropdown.querySelector('.user-avater-name')
+    const emailEl = dropdown.querySelector('.user-avater-email')
+    if (nameEl) nameEl.textContent = userName
+    if (emailEl) emailEl.textContent = userEmail
+  }
+
   // Close when clicking elsewhere
   document.addEventListener('click', (e) => {
     if (!dropdown.contains(e.target)) {
@@ -207,7 +217,7 @@ function switchPage(page) {
 async function fetchData() {
   try {
     // Fetch expenses from backend
-    const resp = await fetch('/api/expenses')
+    const resp = await fetch(`${window.API_BASE}/api/expenses`)
     if (!resp.ok) throw new Error('Failed to fetch expenses')
     STATE.expenses = await resp.json()
     renderExpenses()
@@ -219,7 +229,7 @@ async function fetchData() {
   }
 
   // Fetch AI history
-  fetch('/api/ai/history')
+  fetch(`${window.API_BASE}/api/ai/history`)
     .then(res => res.json())
     .then(data => {
       STATE.aiHistory = data || []
@@ -467,7 +477,7 @@ async function sendAIMessage() {
 
   // Call AI endpoint
   try {
-    const resp = await fetch('/api/ai/chat', {
+    const resp = await fetch(`${window.API_BASE}/api/ai/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: text })
@@ -532,7 +542,7 @@ function hideTypingIndicator() {
 }
 
 function saveAIHistory(userMsg, aiResponse, sender) {
-  fetch('/api/ai/history', {
+  fetch(`${window.API_BASE}/api/ai/history`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: userMsg, response: aiResponse })
@@ -622,7 +632,7 @@ async function deleteExpense(id) {
   if (!confirm('Delete this expense?')) return
 
   try {
-    const resp = await fetch(`/api/expenses/${id}`, { method: 'DELETE' })
+    const resp = await fetch(`${window.API_BASE}/api/expenses/${id}`, { method: 'DELETE' })
     if (!resp.ok) throw new Error('Failed to delete')
 
     // Remove from local state
@@ -674,7 +684,7 @@ async function submitExpenseForm() {
   const expenseData = { description, amount, category, date, payment_method: paymentMethod }
 
   try {
-    const resp = await fetch('/api/expenses', {
+    const resp = await fetch(`${window.API_BASE}/api/expenses`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(expenseData)
