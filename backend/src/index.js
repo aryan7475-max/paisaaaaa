@@ -56,9 +56,18 @@ async function initDB() {
 
   // Ensure database directory exists
   const dbDir = path.dirname(dbPath);
+  console.log(`Attempting to ensure DB directory exists: ${dbDir}`);
   if (!fs.existsSync(dbDir)) {
-    console.log(`Creating database directory: ${dbDir}`);
-    fs.mkdirSync(dbDir, { recursive: true });
+    try {
+      console.log(`Creating database directory: ${dbDir}`);
+      fs.mkdirSync(dbDir, { recursive: true });
+      console.log(`Successfully created directory: ${dbDir}`);
+    } catch (mkdirErr) {
+      console.error(`FAILED to create directory ${dbDir}:`, mkdirErr);
+      process.exit(1);
+    }
+  } else {
+    console.log(`Directory already exists: ${dbDir}`);
   }
 
   try {
