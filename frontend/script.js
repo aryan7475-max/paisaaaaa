@@ -18,6 +18,17 @@ const STATE = {
 }
 
 // ========================================
+// Theme Helper
+// ========================================
+
+function updateThemeIcon() {
+  const icon = document.getElementById('theme-icon');
+  if (icon) {
+    icon.textContent = STATE.theme === 'light' ? '☀️' : '🌙';
+  }
+}
+
+// ========================================
 // Initialize on DOMContentLoaded
 // ========================================
 
@@ -27,17 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   STATE.theme = savedTheme
   document.body.classList.toggle('light', savedTheme === 'light')
   document.body.classList.toggle('dark', savedTheme === 'dark')
-  if (typeof updateThemeIcon === 'function') {
-    updateThemeIcon()
-  } else {
-    window.updateThemeIcon = function() {
-      const icon = document.getElementById('theme-icon');
-      if (icon) {
-        icon.textContent = STATE.theme === 'light' ? '☀️' : '🌙';
-      }
-    };
-    updateThemeIcon();
-  }
+  updateThemeIcon()
 
   // Initialize bottom nav
   initBottomNav()
