@@ -6,6 +6,7 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const sqlite3 = require('sqlite3');
 const { open } = require('sqlite');
+const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
@@ -49,9 +50,17 @@ let db;
 
 async function initDB() {
   const rawDbPath = process.env.DB_PATH || 'data/expenses.db';
-const dbPath = path.isAbsolute(rawDbPath)
-  ? rawDbPath
-  : path.resolve(__dirname, '../../', rawDbPath);
+  const dbPath = path.isAbsolute(rawDbPath)
+    ? rawDbPath
+    : path.resolve(__dirname, '../../', rawDbPath);
+
+  // Ensure database directory exists
+  const dbDir = path.dirname(dbPath);
+  if (!fs.existsSync(dbDir)) {
+    console.log(`Creating database directory: ${dbDir}`);
+    fs.mkdirSync(dbDir, { recursive: true });
+  }
+
   try {
     db = await open({
       filename: dbPath,
