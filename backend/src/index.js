@@ -20,9 +20,18 @@ app.use(express.json());
 app.use(cookieParser());
 
 // CORS configuration - strict allowlist for Vercel + localhost
-const frontendOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 app.use(cors({
-  origin: [frontendOrigin, 'http://localhost:3000', 'http://127.0.0.1:3000'],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -39,7 +48,10 @@ let sessions = [];
 let db;
 
 async function initDB() {
-  const dbPath = process.env.DB_PATH || require('path').resolve(__dirname, '../../data/expenses.db');
+  const rawDbPath = process.env.DB_PATH || 'data/expenses.db';
+const dbPath = path.isAbsolute(rawDbPath)
+  ? rawDbPath
+  : path.resolve(__dirname, '../../', rawDbPath);
   try {
     db = await open({
       filename: dbPath,
